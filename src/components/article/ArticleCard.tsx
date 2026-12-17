@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { parseMultiLang, getLocalised, Locale } from "@/types";
+import { ShareButton } from "@/components/reader/ShareButton";
 
 interface ArticleCardProps {
   article: {
@@ -74,9 +75,12 @@ export function ArticleCard({ article, locale = "EN" }: ArticleCardProps) {
         <span>
           {article.publishAt ? new Date(article.publishAt).toLocaleDateString() : "Just now"}
         </span>
-        <Link href={`/article/${article.slug}`} style={{ color: "var(--teal)", fontWeight: 600 }}>
-          Read story →
-        </Link>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <ShareButton title={titleData.text} slug={article.slug} summary={summaryData.text} compact />
+          <Link href={`/article/${article.slug}`} style={{ color: "var(--teal)", fontWeight: 600 }}>
+            Read story →
+          </Link>
+        </div>
       </div>
     </article>
   );

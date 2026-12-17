@@ -4,6 +4,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { parseMultiLang, getLocalised } from "@/types";
 import Link from "next/link";
 import { BookmarkButton } from "@/components/reader/BookmarkButton";
+import { ShareButton } from "@/components/reader/ShareButton";
 import { sanitizeHtml } from "@/lib/sanitize";
 
 interface ArticleDetailData {
@@ -149,6 +150,7 @@ export function ArticleDetailView({ article }: { article: ArticleDetailData }) {
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <ShareButton title={titleText} slug={article.slug} summary={summaryText} />
           <BookmarkButton articleId={article.id} articleTitle={titleText} />
         </div>
       </div>
