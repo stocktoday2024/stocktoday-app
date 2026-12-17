@@ -10,7 +10,8 @@
     "lint": "eslint",
     "test": "tsx --test src/**/*.test.ts",
     "db:migrate": "prisma migrate dev",
-    "db:seed": "tsx prisma/seed-real-news.ts",
+    "db:seed": "tsx prisma/seed-real-news.ts && tsx prisma/seed-december-2026.ts",
+    "db:seed:dec": "tsx prisma/seed-december-2026.ts",
     "db:reset": "prisma migrate reset --force",
     "db:studio": "prisma studio"
   },
